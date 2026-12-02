@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Financial Tracker — Personal Money App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="mobile-shell">
+    <header class="app-top">
+      <div>
+        <h1>💳 Smart Financial Tracker</h1>
+        <p>Pencatat Arus Kas &amp; Budgeting Harian</p>
+      </div>
+      <span class="sync-badge">● Tersimpan Lokal</span>
+    </header>
+
+    <section class="balance-card">
+      <span class="balance-label">Saldo Bersih Bulan Ini</span>
+      <div class="balance-amount" id="netBalance">Rp 0</div>
+      <div class="in-out-row">
+        <div class="mini-stat">
+          <span>Pemasukan</span>
+          <strong id="totalIncome" class="inc-text">+ Rp 0</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Pengeluaran</span>
+          <strong id="totalExpense" class="exp-text">- Rp 0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card budget-card">
+      <div class="budget-head">
+        <h2>Target Batas Pengeluaran</h2>
+        <span id="budgetPercent">0%</span>
+      </div>
+      <div class="budget-track">
+        <div id="budgetFill" class="budget-fill"></div>
+      </div>
+      <div class="budget-row">
+        <label for="budgetLimitInput">Batas Bulanan (Rp):</label>
+        <input type="number" id="budgetLimitInput" min="100000" step="100000" value="3000000" />
+      </div>
+      <p id="budgetAlert" class="budget-alert"></p>
+    </section>
+
+    <section class="card">
+      <h2>Catat Transaksi Baru</h2>
+      <form id="txForm" class="tx-form">
+        <input type="text" id="txDesc" placeholder="Keterangan (cth: Makan Siang / Gaji)" required />
+        <div class="tx-two-col">
+          <input type="number" id="txAmount" placeholder="Nominal (Rp)" min="500" step="500" required />
+          <select id="txType">
+            <option value="expense">Pengeluaran (-)</option>
+            <option value="income">Pemasukan (+)</option>
+          </select>
+        </div>
+        <div class="tx-two-col">
+          <select id="txCategory">
+            <option value="Makanan">Makanan &amp; Kopi</option>
+            <option value="Transport">Transportasi</option>
+            <option value="Tagihan">Tagihan &amp; Kuota</option>
+            <option value="Belanja">Belanja</option>
+            <option value="Penghasilan">Gaji / Freelance</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-head">
+        <h2>Riwayat Transaksi</h2>
+        <button id="clearTxBtn" class="clear-btn">Reset Demo</button>
+      </div>
+      <ul id="txList" class="tx-list"></ul>
+    </section>
+
+    <footer class="footer">
+      <p>Demo Interaktif oleh <a href="https://azharpemula.github.io/portofolio/" target="_blank" rel="noopener">Muhammad Azhar Firdaus</a></p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
